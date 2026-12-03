@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(harrier_batch_header());
+    println!(harrier_batch_record("100.0\t90.0\t110.0\t0.0\t2.0\t2.0\t92.0\t10.0"));
+    println!(harrier_batch_record("110.0\t90.0\t110.0\t0.0\t2.0\t2.0\t105.0\t10.0"));
+}

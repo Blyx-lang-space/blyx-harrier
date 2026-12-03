@@ -1,0 +1,45 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use harrier;
+
+pub fn harrier_batch_header() -> str { "now\tbegins\texpires\tskew\tobserved\trequired\tauth_time\tmax_age" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn harrier_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 8 { return [-1]; }
+    let raw_now = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_now) { return [1]; }
+    let now = text_number(raw_now);
+    let raw_begins = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_begins) { return [2]; }
+    let begins = text_number(raw_begins);
+    let raw_expires = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_expires) { return [3]; }
+    let expires = text_number(raw_expires);
+    let raw_skew = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_skew) { return [4]; }
+    let skew = text_number(raw_skew);
+    let raw_observed = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_observed) { return [5]; }
+    let observed = text_number(raw_observed);
+    let raw_required = text_trim(args_at(fields, 5));
+    if !text_is_number(raw_required) { return [6]; }
+    let required = text_number(raw_required);
+    let raw_auth_time = text_trim(args_at(fields, 6));
+    if !text_is_number(raw_auth_time) { return [7]; }
+    let auth_time = text_number(raw_auth_time);
+    let raw_max_age = text_trim(args_at(fields, 7));
+    if !text_is_number(raw_max_age) { return [8]; }
+    let max_age = text_number(raw_max_age);
+    let result = harrier_session(now, begins, expires, skew, observed, required, auth_time, max_age);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
