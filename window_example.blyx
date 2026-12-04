@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = harrier_bind_columns("trace_id\tmax_age\tauth_time\trequired\tobserved\tskew\texpires\tbegins\tnow");
+    let result = harrier_bound_record(binding, "request-42\t10.0\t92.0\t2.0\t2.0\t0.0\t110.0\t90.0\t100.0");
+    println!("Bound result");
+    println!(result);
+}

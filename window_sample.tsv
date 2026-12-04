@@ -1,0 +1,3 @@
+trace_id	max_age	auth_time	required	observed	skew	expires	begins	now
+request-42	10.0	92.0	2.0	2.0	0.0	110.0	90.0	100.0
+request-42	10.0	105.0	2.0	2.0	0.0	110.0	90.0	110.0
